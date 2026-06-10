@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生涯規劃 | 陳老師</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body { font-family: 'Noto Sans TC', system-ui, sans-serif; }
+    .hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+  <nav class="bg-white shadow-md py-4 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-indigo-700">生涯規劃教室</h1>
+      
+      <div class="flex items-center space-x-6">
+        <div class="hidden md:flex space-x-6 text-gray-600">
+          <a href="index.html" class="hover:text-indigo-600 transition">首頁</a>
+          <a href="student.html" class="hover:text-indigo-600 transition">學生表現</a>
+          <a href="parent.html" class="hover:text-indigo-600 transition">家長分享</a>
+        </div>
+        
+        <button onclick="checkAccess()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-medium transition flex items-center shadow-sm">
+          <i class="fa-solid fa-user-circle mr-2"></i>學生帳戶
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero text-white py-20">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-5xl font-bold mb-4">幫助學生找到未來方向</h2>
+      <p class="text-xl opacity-90">專業生涯規劃 × 個性化輔導</p>
+    </div>
+  </header>
+
+  <div class="max-w-6xl mx-auto px-6 py-16">
+    <div class="grid md:grid-cols-2 gap-10">
+      
+      <div class="bg-white rounded-3xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300">
+        <div class="h-64 bg-indigo-500 flex items-center justify-center">
+          <i class="fa-solid fa-graduation-cap text-8xl text-white/80"></i>
+        </div>
+        <div class="p-8">
+          <h3 class="text-3xl font-bold mb-3 text-gray-800">學生表現</h3>
+          <p class="text-gray-600 leading-relaxed">查看歷屆學生的卓越成就與升學動態，了解學兄學姊的成功路徑。</p>
+          <a href="student.html" class="mt-6 inline-flex items-center text-indigo-600 font-bold hover:underline">
+            立即查看 <i class="fa-solid fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300">
+        <div class="h-64 bg-teal-500 flex items-center justify-center">
+          <i class="fa-solid fa-comments text-8xl text-white/80"></i>
+        </div>
+        <div class="p-8">
+          <h3 class="text-3xl font-bold mb-3 text-gray-800">家長分享</h3>
+          <p class="text-gray-600 leading-relaxed">聽聽家長們的心聲與心得，共同為孩子的未來建立最強後盾。</p>
+          <a href="parent.html" class="mt-6 inline-flex items-center text-teal-600 font-bold hover:underline">
+            了解更多 <i class="fa-solid fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="bg-gray-900 text-white py-10 text-center">
+    <p class="opacity-70">© 2026 陳老師生涯規劃工作室</p>
+    <p class="text-xs mt-2 text-gray-500">此網站受限於特定權限存取</p>
+  </footer>
+
+  <script>
+    function checkAccess() {
+      // 彈出輸入視窗
+      const email = prompt("請輸入您的授權 Email (tkfung@ebenezer.org.hk)：");
+      
+      // 設定目標 Email
+      const adminEmail = "tkfung@ebenezer.org.hk";
+
+      if (email !== null) {
+        const userInput = email.trim().toLowerCase();
+        
+        if (userInput === adminEmail.toLowerCase()) {
+          alert("身分驗證成功！正在進入學生帳戶...");
+          window.location.href = "personal.html";
+        } else if (userInput === "") {
+          alert("請輸入 Email 地址。");
+        } else {
+          alert("❌ 存取拒絕：此區域僅限特定帳戶存取。");
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>
